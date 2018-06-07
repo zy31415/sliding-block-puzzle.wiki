@@ -36,3 +36,5 @@ Searching depth: 19 (Discovered: 2714562; Frontier: 1301873)
 Searching depth: 20 (Discovered: 5175153; Frontier: 2460590)
 Searching depth: 21 (Discovered: 9792475; Frontier: 4617321)
 ```
+
+BFS has space complexity of O(b<sup>d</sup>).
