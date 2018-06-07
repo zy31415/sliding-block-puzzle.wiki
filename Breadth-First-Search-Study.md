@@ -37,6 +37,9 @@ Searching depth: 18 (Discovered: 1412688; Frontier: 682249)
 Searching depth: 19 (Discovered: 2714562; Frontier: 1301873)
 Searching depth: 20 (Discovered: 5175153; Frontier: 2460590)
 Searching depth: 21 (Discovered: 9792475; Frontier: 4617321)
+
+java.lang.OutOfMemoryError: GC overhead limit exceeded
+...
 ```
 
 Another example of a 24-puzzle:
@@ -65,10 +68,13 @@ Searching depth: 15 (Discovered: 885236; Frontier: 484775)
 Searching depth: 16 (Discovered: 1991527; Frontier: 1106290)
 Searching depth: 17 (Discovered: 4360117; Frontier: 2368589)
 Searching depth: 18 (Discovered: 9717428; Frontier: 5357310)
+
+java.lang.OutOfMemoryError: GC overhead limit exceeded
+...
 ```
 
 # Analysis
 BFS has space complexity of O(b<sup>d</sup>), where b is the branching factor and d is the depth of the search tree.
-The Frontier set keeps all the nodes in one depth, thus one can estimate the (average) branching factor of the puzzles. For the 15-puzzle and 24-puzzle I tested here, their corresponding branching factors are about 2.1 and 2.3, respectively.
+The Frontier set keeps all the nodes in one depth, thus one can estimate the (average) branching factor of the puzzles. For the 15-puzzle and 24-puzzle I tested here, their corresponding branching factors are about 2.1 and 2.4, respectively.
 
-A 15-puzzle could have about 10<sup>13</sup> different configurations (states). However, the BFS program running my mac pro (16GB) can only store ten of millions (10<sup>7</sup>) configurations before memory break-down, which are only a tiny fraction of the whole states space of a 15-puzzle. This means a preliminary BFS is no where near the capability of solving a 15-puzzle.
+The 15-puzzle has about 10<sup>13</sup> different configurations (states), and 24-puzzle about 10<sup>17</sup>. However, the BFS program running my mac pro (16GB) can only store ten of millions (10<sup>7</sup>) configurations before memory break-down, which are only a tiny fraction of the whole states space of a 15/24-puzzle. This means a preliminary BFS is no where near the capability of solving a 15-puzzle.
