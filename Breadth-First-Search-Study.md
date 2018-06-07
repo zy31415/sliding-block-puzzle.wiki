@@ -84,5 +84,5 @@ The 15-puzzle has about 10<sup>13</sup> different configurations (states), and 2
 ## Can one improve BFS by (somehow) dropping the discovered set?
 BFS on a graph needs to keep a set of all discovered nodes in order to avoid repetition, while it doesn't need to do so in a tree structure. One might want to eliminate the set of discovered nodes to save space for the BFS. Although this approach sounds reasonable initially, it actually won't be very helpful because the fact that the space complexity of BFS is exponential. The two tests I ran here illustrate this point. For the two cases above, the discovered set is about twice the size of the frontier. If we drop the discovered set to save space for the frontier, with the saved space each, algorithm can only proceed just one depth further. This is because that the frontier grows exponentially and it will be two times larger than the previous depth.
 
-## How large is the puzzles' space?
-A 15-puzzle has about 10<sup>13</sup> different configurations. To find the single goal state in them is roughly equivalent to find an egg (V=1.0*10<sup>-4</sup> m<sup>3</sup>)in all oceans around the Earth (V=1.3*10<sup>9</sup> m<sup>3</sup>).
+## How large is the puzzles' search space?
+A 15-puzzle has about 10<sup>13</sup> different configurations. To find the single goal state in them is roughly equivalent to finding an egg (V=1.0\*10<sup>-4</sup> m<sup>3</sup>)in the oceans of the Earth (V=1.3\*10<sup>9</sup> m<sup>3</sup>). For 17-puzzle, it's equivalent to finding a 1 cm needle. How amazing!
