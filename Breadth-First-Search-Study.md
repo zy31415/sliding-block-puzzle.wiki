@@ -1,15 +1,13 @@
 I did some experiments using Breadth-First Search (BFS). Here are some insights about this method I obtained through these experiments.
 
-BFS can quickly solve a randomly generated 8-puzzle.
+BFS can quickly solve a randomly generated 8-puzzle (3 by 3).
 
-For most times, I could not solve a random generated 15-puzzle or 24-puzzle due to this error:
+For most times, I could not solve a random generated 15-puzzle (4 by 4) or 24-puzzle (5 by 5) due to this error:
 
 `java.lang.OutOfMemoryError: GC overhead limit exceeded`
 
 Here is one example of 15-puzzle:
 ```
-Initial Generated Puzzle:
-
 5     2     8     3  
 1     0    12     6  
 4     9    15     7  
@@ -37,6 +35,34 @@ Searching depth: 18 (Discovered: 1412688; Frontier: 682249)
 Searching depth: 19 (Discovered: 2714562; Frontier: 1301873)
 Searching depth: 20 (Discovered: 5175153; Frontier: 2460590)
 Searching depth: 21 (Discovered: 9792475; Frontier: 4617321)
+```
+
+Another example of a 24-puzzle:
+```
+   1     6     2     5     4  
+  10    16     3     0     8  
+  11    13     7    14     9  
+  15    17    12    23    24  
+  20    21    19    22    18  
+Searching depth: 0 (Discovered: 1; Frontier: 1)
+Searching depth: 1 (Discovered: 5; Frontier: 3)
+Searching depth: 2 (Discovered: 15; Frontier: 9)
+Searching depth: 3 (Discovered: 37; Frontier: 21)
+Searching depth: 4 (Discovered: 91; Frontier: 53)
+Searching depth: 5 (Discovered: 219; Frontier: 127)
+Searching depth: 6 (Discovered: 523; Frontier: 303)
+Searching depth: 7 (Discovered: 1199; Frontier: 675)
+Searching depth: 8 (Discovered: 2819; Frontier: 1619)
+Searching depth: 9 (Discovered: 6503; Frontier: 3683)
+Searching depth: 10 (Discovered: 15155; Frontier: 8651)
+Searching depth: 11 (Discovered: 34265; Frontier: 19109)
+Searching depth: 12 (Discovered: 78743; Frontier: 44477)
+Searching depth: 13 (Discovered: 176183; Frontier: 97439)
+Searching depth: 14 (Discovered: 400460; Frontier: 224276)
+Searching depth: 15 (Discovered: 885236; Frontier: 484775)
+Searching depth: 16 (Discovered: 1991527; Frontier: 1106290)
+Searching depth: 17 (Discovered: 4360117; Frontier: 2368589)
+Searching depth: 18 (Discovered: 9717428; Frontier: 5357310)
 ```
 
 BFS has space complexity of O(b<sup>d</sup>), where b is the branching factor and d is the depth of the search tree.
