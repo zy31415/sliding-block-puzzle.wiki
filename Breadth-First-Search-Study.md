@@ -37,4 +37,5 @@ Searching depth: 20 (Discovered: 5175153; Frontier: 2460590)
 Searching depth: 21 (Discovered: 9792475; Frontier: 4617321)
 ```
 
-BFS has space complexity of O(b<sup>d</sup>).
+BFS has space complexity of O(b<sup>d</sup>), where b is the branching factor and d is the depth of the search tree.
+The Frontier set keeps all the nodes in one depth, thus one can estimate the (average) branching factor of the 15-puzzle, which is about 2.1 (e.g. 4617321<sup>1/21</sup>).
