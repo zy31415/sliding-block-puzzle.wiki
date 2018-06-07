@@ -42,4 +42,4 @@ Searching depth: 21 (Discovered: 9792475; Frontier: 4617321)
 BFS has space complexity of O(b<sup>d</sup>), where b is the branching factor and d is the depth of the search tree.
 The Frontier set keeps all the nodes in one depth, thus one can estimate the (average) branching factor of the 15-puzzle, which is about 2.1 (e.g. 4617321<sup>1/21</sup>).
 
-A 15-puzzle could have about 10<sup>13</sup> different configurations (states). However, the BFS program running my mac pro (16GB) can only store ten of millions (10<sup>7</sup>) configurations before the memory break-down, which are only a tiny fraction of the whole states space of a 15-puzzle. This means a preliminary BFS is no where near the capability of solving a 15-puzzle.
+A 15-puzzle could have about 10<sup>13</sup> different configurations (states). However, the BFS program running my mac pro (16GB) can only store ten of millions (10<sup>7</sup>) configurations before memory break-down, which are only a tiny fraction of the whole states space of a 15-puzzle. This means a preliminary BFS is no where near the capability of solving a 15-puzzle.
