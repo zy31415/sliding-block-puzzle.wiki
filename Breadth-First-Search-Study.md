@@ -1,5 +1,7 @@
 I did some experiments using Breadth-First Search (BFS). Here are some insights about this method I obtained through these experiments.
 
+# Experiments
+
 BFS can quickly solve a randomly generated 8-puzzle (3 by 3).
 
 For most times, I could not solve a random generated 15-puzzle (4 by 4) or 24-puzzle (5 by 5) due to this error:
@@ -65,7 +67,8 @@ Searching depth: 17 (Discovered: 4360117; Frontier: 2368589)
 Searching depth: 18 (Discovered: 9717428; Frontier: 5357310)
 ```
 
+# Analysis
 BFS has space complexity of O(b<sup>d</sup>), where b is the branching factor and d is the depth of the search tree.
-The Frontier set keeps all the nodes in one depth, thus one can estimate the (average) branching factor of the 15-puzzle, which is about 2.1 (e.g. 4617321<sup>1/21</sup>).
+The Frontier set keeps all the nodes in one depth, thus one can estimate the (average) branching factor of the puzzles. For the 15-puzzle and 24-puzzle I tested here, their corresponding branching factors are about 2.1 and 2.3, respectively.
 
 A 15-puzzle could have about 10<sup>13</sup> different configurations (states). However, the BFS program running my mac pro (16GB) can only store ten of millions (10<sup>7</sup>) configurations before memory break-down, which are only a tiny fraction of the whole states space of a 15-puzzle. This means a preliminary BFS is no where near the capability of solving a 15-puzzle.
